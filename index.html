@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#111111" />
+  <title>TALENTED SALOON — Precision & Style</title>
+  <style>
+    :root {
+      --bg-light: #f4f3ef;
+      --bg-dark: #111111;
+      --card-dark: #1a1a1a;
+      --ink-dark: #111111;
+      --ink-light: #ffffff;
+      --muted: #666666;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --whatsapp: #16a34a;
+      --border: #e2e0d8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--ink-dark);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: 72px; /* Space for mobile bottom quick-action bar */
+    }
+
+    /* Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 40px;
+      background: rgba(244, 243, 239, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink-dark);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .phone-link {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 14px 24px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 32px 40px 64px;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 12vw, 10.5rem);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .hero-title span.accent {
+      color: var(--accent);
+    }
+
+    .hero-sub-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 2px solid var(--ink-dark);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.85rem;
+    }
+
+    .hero-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1.1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-headline {
+      font-size: clamp(1.9rem, 3.2vw, 3rem);
+      font-weight: 900;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .hero-headline .accent {
+      color: var(--accent);
+    }
+
+    .hero-chair {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-chair img {
+      width: 100%;
+      max-width: 340px;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-copy p {
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .call-badge {
+      display: inline-block;
+      padding: 13px 20px;
+      border: 1.5px solid var(--ink-dark);
+      color: var(--ink-dark);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.03em;
+      border-radius: 8px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .call-badge:hover {
+      background: var(--ink-dark);
+      color: #fff;
+    }
+
+    /* Dark Category Strip */
+    .dark-band {
+      background: var(--bg-dark);
+      color: var(--ink-light);
+      padding: 64px 40px;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-heading {
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 36px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .cat-card {
+      background: var(--card-dark);
+      border: 1px solid #282828;
+      padding: 20px;
+      border-radius: 10px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .cat-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .cat-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      margin-bottom: 14px;
+      border-radius: 8px;
+    }
+
+    .cat-card h3 {
+      color: var(--accent);
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .cat-card p {
+      color: #bbbbbb;
+      font-size: 0.88rem;
+    }
+
+    /* Services Showcase */
+    .services-menu-section {
+      padding: 72px 40px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .menu-card-body {
+      padding: 20px;
+    }
+
+    .menu-card-body h3 {
+      font-size: 1.05rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .menu-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Timeline / Story Section (01 - 03) */
+    .story-section {
+      padding: 72px 40px 80px;
+      border-top: 1px solid var(--border);
+    }
+
+    .story-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 340px;
+      gap: 32px;
+      align-items: center;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story-row:last-child {
+      border-bottom: none;
+    }
+
+    .story-num {
+      font-size: 3.8rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--ink-dark);
+    }
+
+    .story-text h3 {
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .story-text p {
+      color: var(--muted);
+      max-width: 480px;
+    }
+
+    .story-row img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-dark);
+      color: var(--ink-light);
+      padding: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-inner h4 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .footer-inner p {
+      color: #aaaaaa;
+      font-size: 0.9rem;
+    }
+
+    .footer-contact a {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.15rem;
+      text-decoration: none;
+    }
+
+    /* Mobile Fixed Quick Bar (Great after QR Scan) */
+    .mobile-quick-bar {
+      display: none;
+    }
+
+    /* Mobile & Tablet Responsive Styles */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .category-grid,
+      .story-row {
+        grid-template-columns: 1fr;
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .story-row {
+        gap: 16px;
+        padding: 28px 0;
+      }
+
+      .story-num {
+        font-size: 2.6rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding-bottom: 78px;
+        font-size: 16px;
+      }
+
+      header {
+        padding: 12px 16px;
+      }
+
+      .brand {
+        font-size: 0.92rem;
+        gap: 8px;
+      }
+
+      nav {
+        gap: 8px;
+      }
+
+      nav a:not(.phone-link) {
+        display: none;
+      }
+
+      .phone-link {
+        font-size: 0.82rem;
+        background: #fff;
+        padding: 7px 11px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+      }
+
+      .hero,
+      .dark-band,
+      .services-menu-section,
+      .story-section,
+      footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .hero {
+        padding-top: 18px;
+        padding-bottom: 40px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.3rem, 13vw, 3.8rem);
+      }
+
+      .hero-sub-banner {
+        font-size: 0.74rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      .hero-grid {
+        margin-top: 20px;
+        gap: 20px;
+      }
+
+      .hero-chair img {
+        height: 235px;
+        max-width: 100%;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .hero-actions a {
+        width: 100%;
+        padding: 14px 18px;
+      }
+
+      .category-grid,
+      .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .dark-band,
+      .services-menu-section,
+      .story-section {
+        padding-top: 44px;
+        padding-bottom: 44px;
+      }
+
+      .section-heading {
+        margin-bottom: 22px;
+      }
+
+      .story-row img {
+        height: 190px;
+      }
+
+      footer {
+        padding-top: 32px;
+        padding-bottom: 36px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      /* Bottom Call & WhatsApp Bar for Phones */
+      .mobile-quick-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 10px 14px;
+        background: rgba(17, 17, 17, 0.96);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid #2c2c2c;
+      }
+
+      .mobile-quick-bar a {
+        text-decoration: none;
+        color: #fff;
+        font-weight: 800;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        padding: 12px 10px;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      .quick-call {
+        background: var(--accent);
+      }
+
+      .quick-wa {
+        background: var(--whatsapp);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>TALENTED SALOON</span>
+    </div>
+    <nav>
+      <a href="#specialties">Specialties</a>
+      <a href="#services">Services</a>
+      <a href="#story">Our Craft</a>
+      <a href="tel:0772521383" class="phone-link">077 252 1383</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1 class="hero-title" aria-label="TALENTED">
+      <span>T</span><span>A</span><span>L</span><span class="accent">E</span><span>N</span><span>T</span><span>E</span><span>D</span>
+    </h1>
+    <div class="hero-sub-banner">
+      <span>TALENTED SALOON</span>
+      <span>CALL / WHATSAPP: 077 252 1383</span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-headline">
+        PRECISION THAT <span class="accent">TRANSFORMS.</span>
+      </div>
+
+      <div class="hero-chair">
+        <img
+          src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80"
+          alt="Talented Saloon Chair"
+        />
+      </div>
+
+      <div class="hero-copy">
+        <p>
+          Welcome to <strong>Talented Saloon</strong> — modern cuts, sharp fades, beard sculpting, and relaxing grooming crafted with attention to every detail.
+        </p>
+        <div class="hero-actions">
+          <a href="#services" class="btn-primary">Explore Our Services</a>
+          <a href="tel:0772521383" class="call-badge">Call: 077 252 1383</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="specialties" class="dark-band">
+    <div class="container">
+      <div class="section-kicker">What We Do</div>
+      <h2 class="section-heading" style="color: #fff;">Our Specialties</h2>
+      <div class="category-grid">
+        <div class="cat-card">
+          <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80" alt="Haircut" />
+          <h3>Haircuts & Fades</h3>
+          <p>Tailored skin fades, tapers, and clean finishes for your face shape.</p>
+        </div>
+        <div class="cat-card">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80" alt="Beard" />
+          <h3>Beard Styling</h3>
+          <p>Razor-sharp beard sculpting, lineup, and conditioning oils.</p>
+        </div>
+        <div class="cat-card">
+          <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=80" alt="Beard Therapy" />
+          <h3>Facial & Steam</h3>
+          <p>Warm steam towels, deep cleansing, and soothing skin care.</p>
+        </div>
+        <div class="cat-card">
+          <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=80" alt="Hair Styling" />
+          <h3>Style Consultation</h3>
+          <p>Modern styling matched to your hair texture and personal look.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="services-menu-section">
+    <div class="container">
+      <div class="section-kicker">Talented Saloon</div>
+      <h2 class="section-heading">Our Services</h2>
+
+      <div class="menu-grid">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80" alt="Skin Fade" />
+          <div class="menu-card-body">
+            <h3>Skin Fade / Degradê</h3>
+            <p>Seamless fade with clean top styling & crisp lineup.</p>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=80" alt="Low / Mid Taper Fade" />
+          <div class="menu-card-body">
+            <h3>Low / Mid Taper Fade</h3>
+            <p>Clean taper around the ears and neckline for a sharp finish.</p>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=80" alt="Classic Scissor Cut" />
+          <div class="menu-card-body">
+            <h3>Classic Scissor Cut</h3>
+            <p>Textured scissor work designed for natural movement.</p>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80" alt="Beard Trim & Razor Shape" />
+          <div class="menu-card-body">
+            <h3>Beard Trim & Razor Shape</h3>
+            <p>Detailed beard sculpting with razor-sharp edges.</p>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80" alt="Hot Towel Facial & Steam" />
+          <div class="menu-card-body">
+            <h3>Hot Towel Facial & Steam</h3>
+            <p>Relaxing steam towel ritual & deep face cleanup.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story" class="story-section">
+    <div class="container">
+      <div class="section-kicker">Talented Saloon</div>
+      <h2 class="section-heading">Why Choose Us</h2>
+
+      <div class="story-row">
+        <div class="story-num">01</div>
+        <div class="story-text">
+          <h3>Craft & Discipline</h3>
+          <p>Built on classic grooming fundamentals and a focus on clean, consistent results every visit.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=700&q=80" alt="Step 01" />
+      </div>
+
+      <div class="story-row">
+        <div class="story-num">02</div>
+        <div class="story-text">
+          <h3>Precision in Every Fade</h3>
+          <p>Smooth gradients and crisp lineups created with steady hands and sanitized tools.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=700&q=80" alt="Step 02" />
+      </div>
+
+      <div class="story-row">
+        <div class="story-num">03</div>
+        <div class="story-text">
+          <h3>Relaxing Experience</h3>
+          <p>Walk out looking sharp and feeling refreshed. Call or WhatsApp us on 077 252 1383 anytime.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=700&q=80" alt="Step 03" />
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>TALENTED SALOON</h4>
+        <p>Precision Cuts, Fades & Grooming</p>
+      </div>
+      <div class="footer-contact">
+        <p>Inquiries & Location Info:</p>
+        <a href="tel:0772521383">077 252 1383</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bottom Quick Action Bar for Mobile Users -->
+  <div class="mobile-quick-bar" aria-label="Quick Contact">
+    <a href="tel:0772521383" class="quick-call">Call Now</a>
+    <a href="https://wa.me/94772521383" target="_blank" rel="noopener" class="quick-wa">WhatsApp</a>
+  </div>
+
+</body>
+</html>
